@@ -5,6 +5,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [14.4.0] - 2026-12-18
+
+### Added
+
+- You can now make a one-time remote request for a worker’s location without starting continuous tracking.
+
+### Changed
+
+- Updated the native SDKs to [Android 7.16.0](https://github.com/hypertrack/sdk-android/releases/tag/7.16.0) and [iOS 5.16.0](https://github.com/hypertrack/sdk-ios/releases/tag/5.16.0).
+- The package now bundles the HyperTrack iOS framework and its device dSYM for crash symbolication. You can keep using CocoaPods. If you added the native HyperTrack SDK separately, remove that dependency to avoid linking it twice.
+- The React Native package now declares iOS 12.0 as its minimum deployment target and requires CocoaPods 1.10 or later. Run `pod install` in `ios/` after updating. If you use Expo Prebuild, regenerate the iOS project and rebuild your app.
+- Update any `hypertrack-sdk-react-native-plugin-android-*` packages you use to `14.4.0`.
+
+### Fixed
+
+- If your app also starts order tracking through the native SDK, switching workers while the request is pending no longer assigns the order to the new worker.
+
 ## [14.3.0] - 2026-11-21
 
 ### Added
@@ -1104,3 +1121,4 @@ Initial release.
 [14.1.0]: https://github.com/hypertrack/sdk-react-native/releases/tag/14.1.0
 [14.2.0]: https://github.com/hypertrack/sdk-react-native/releases/tag/14.2.0
 [14.3.0]: https://github.com/hypertrack/sdk-react-native/releases/tag/14.3.0
+[14.4.0]: https://github.com/hypertrack/sdk-react-native/releases/tag/14.4.0
